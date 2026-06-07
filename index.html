@@ -9,20 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --pink-deep:#ad1457;
-    --pink-deep-d:#8e1046;
-    --pink:#f06292;
-    --purple:#7b1fa2;
-    --ink:#6d2049;
-    --sub:#bb7a9b;
-    --cream:#fff5fa;
-    --card:#fffbfd;
+    --pink-deep:#00695c;
+    --pink-deep-d:#004d40;
+    --pink:#26a69a;
+    --purple:#ef6c00;
+    --ink:#2a5450;
+    --sub:#7ea8a2;
+    --cream:#f2faf8;
+    --card:#fcfffe;
     --green:#4f7d4e;
     --green-bg:#ecf4ea;
     --red:#e5484d;
     --red-bg:#fdeced;
-    --line:#f5d6e4;
-    --shadow:0 14px 36px rgba(173,20,87,.32);
+    --line:#d2e8e3;
+    --shadow:0 14px 36px rgba(0,105,92,.30);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;height:100%;}
@@ -33,8 +33,8 @@
     min-height:100dvh;padding:16px;
     background:
       radial-gradient(circle at 15% 12%, rgba(255,255,255,.25) 0%, transparent 30%),
-      radial-gradient(circle at 85% 85%, rgba(186,104,200,.35) 0%, transparent 40%),
-      linear-gradient(135deg, #f48fb1 0%, #f06292 55%, #ec5f8f 100%);
+      radial-gradient(circle at 85% 85%, rgba(255,193,7,.22) 0%, transparent 40%),
+      linear-gradient(135deg, #4db6ac 0%, #26a69a 55%, #2bb3a3 100%);
     position:relative;overflow-x:hidden;
   }
   .deco{position:fixed;pointer-events:none;z-index:0;font-size:28px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));}
@@ -55,13 +55,13 @@
   /* START */
   #start{align-items:center;justify-content:center;text-align:center;gap:6px;
     background:
-      radial-gradient(circle at 50% 0%, rgba(240,98,146,.10) 0%, rgba(240,98,146,0) 55%),
+      radial-gradient(circle at 50% 0%, rgba(38,166,154,.10) 0%, rgba(38,166,154,0) 55%),
       var(--cream);
   }
   #start .badge{
     margin:6px 0 12px;width:190px;height:190px;border-radius:50%;
     background:#fff;border:2.5px solid var(--pink-deep);
-    box-shadow:0 0 0 7px var(--cream), 0 0 0 9px rgba(240,98,146,.8), 0 14px 26px rgba(173,20,87,.18);
+    box-shadow:0 0 0 7px var(--cream), 0 0 0 9px rgba(38,166,154,.8), 0 14px 26px rgba(0,105,92,.18);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
     position:relative;
   }
@@ -76,7 +76,7 @@
   .btn:active{transform:scale(.97);}
   .btn-primary{
     background:var(--pink-deep);color:#fff;font-size:1.08em;padding:16px 20px;width:100%;
-    box-shadow:0 8px 18px rgba(173,20,87,.35);
+    box-shadow:0 8px 18px rgba(0,105,92,.35);
   }
   .btn-primary:active{background:var(--pink-deep-d);}
   #start .startwrap{width:100%;margin-top:20px;}
@@ -88,12 +88,12 @@
   .qtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .count{font-size:.92em;color:var(--sub);font-weight:700;}
   .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:24px;}
-  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),#f8a8c5);border-radius:99px;transition:width .3s;}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),#7fd4c9);border-radius:99px;transition:width .3s;}
   .prompt{
     flex:0 0 auto;min-height:120px;display:flex;flex-direction:column;
     align-items:center;justify-content:center;text-align:center;gap:8px;margin-bottom:22px;
   }
-  .qtag{font-size:.82em;font-weight:700;color:var(--purple);background:rgba(173,20,87,.08);padding:5px 12px;border-radius:99px;}
+  .qtag{font-size:.82em;font-weight:700;color:var(--purple);background:rgba(0,105,92,.08);padding:5px 12px;border-radius:99px;}
   .qword-en{font-family:'Patrick Hand',cursive;font-size:2.6em;line-height:1.1;color:var(--pink-deep);}
   .qword-ko{font-family:'Noto Sans KR',sans-serif;font-size:1.65em;font-weight:700;line-height:1.3;color:var(--pink-deep);}
   .choices{display:flex;flex-direction:column;gap:11px;margin-top:auto;}
@@ -111,7 +111,7 @@
   .choice .num{
     display:inline-flex;align-items:center;justify-content:center;
     width:22px;height:22px;border-radius:7px;margin-right:9px;
-    background:rgba(173,20,87,.07);color:var(--sub);
+    background:rgba(0,105,92,.07);color:var(--sub);
     font-family:'Noto Sans KR',sans-serif;font-size:.72rem;font-weight:700;vertical-align:middle;
   }
   .choice.correct .num{background:rgba(79,125,78,.15);color:var(--green);}
@@ -137,7 +137,7 @@
   /* RESULT */
   #result{padding-top:20px;
     background:
-      radial-gradient(circle at 50% 0%, rgba(240,98,146,.10) 0%, rgba(240,98,146,0) 50%),
+      radial-gradient(circle at 50% 0%, rgba(38,166,154,.10) 0%, rgba(38,166,154,0) 50%),
       var(--cream);
   }
   #result .logo{justify-content:center;margin-bottom:8px;}
@@ -158,7 +158,7 @@
   .allright{text-align:center;color:var(--green);font-weight:700;padding:18px;background:var(--green-bg);border-radius:14px;}
   .actions{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
   .btn-kakao{background:#FEE500;color:#3a1d1d;font-size:1.04em;padding:15px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;}
-  .btn-ghost{background:#f7e4ee;color:var(--pink-deep);font-size:1em;padding:14px;width:100%;}
+  .btn-ghost{background:#e0f0ec;color:var(--pink-deep);font-size:1em;padding:14px;width:100%;}
   .toast{
     position:absolute;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
     background:var(--pink-deep);color:#fff;padding:11px 18px;border-radius:99px;font-size:.9em;font-weight:600;
@@ -168,19 +168,19 @@
 </style>
 </head>
 <body>
-<!-- 핑크 K-pop 스티커 배경 장식 -->
-<span class="deco" style="top:3%;left:4%">💜</span>
-<span class="deco sm" style="top:2%;left:28%">🎤</span>
+<!-- 중성 스티커 배경 장식 (머니/일상 테마) -->
+<span class="deco" style="top:3%;left:4%">💰</span>
+<span class="deco sm" style="top:2%;left:28%">🎧</span>
 <span class="deco sm" style="top:3%;right:26%">⭐</span>
-<span class="deco" style="top:2%;right:5%">🧁</span>
-<span class="deco sm" style="top:30%;left:2%">🍭</span>
-<span class="deco" style="top:55%;left:3%">💖</span>
-<span class="deco sm" style="top:32%;right:2%">🎀</span>
+<span class="deco" style="top:2%;right:5%">🛒</span>
+<span class="deco sm" style="top:30%;left:2%">🪙</span>
+<span class="deco" style="top:55%;left:3%">💡</span>
+<span class="deco sm" style="top:32%;right:2%">📱</span>
 <span class="deco" style="top:58%;right:3%">✨</span>
-<span class="deco sm" style="bottom:3%;left:6%">🩷</span>
-<span class="deco" style="bottom:2%;left:32%">🎧</span>
+<span class="deco sm" style="bottom:3%;left:6%">⚡</span>
+<span class="deco" style="bottom:2%;left:32%">🎮</span>
 <span class="deco sm" style="bottom:3%;right:28%">💿</span>
-<span class="deco" style="bottom:2%;right:6%">💕</span>
+<span class="deco" style="bottom:2%;right:6%">🏷️</span>
 
 <div class="app">
 
@@ -549,6 +549,4 @@ function showToast(msg){
 }
 function restart(){ show('start'); }
 </script>
-<!-- 핑크 K-pop 스티커 배경 · keyboard 1-4 + typing(Enter, case-insensitive) · 동의어 복수정답 처리 -->
-</body>
-</html>
+<!-- 중성 틸 그린 스티커 배경 · keyboard 1-4 + typing(Enter, case-insensitive) · 동의어 복수정답 처리 -->
