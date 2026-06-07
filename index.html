@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EngFit 단어 테스트 · Are You Money Smart?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-deep:#ad1457;
+    --pink-deep-d:#8e1046;
+    --pink:#f06292;
+    --purple:#7b1fa2;
+    --ink:#6d2049;
+    --sub:#bb7a9b;
+    --cream:#fff5fa;
+    --card:#fffbfd;
+    --green:#4f7d4e;
+    --green-bg:#ecf4ea;
+    --red:#e5484d;
+    --red-bg:#fdeced;
+    --line:#f5d6e4;
+    --shadow:0 14px 36px rgba(173,20,87,.32);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;}
+  body{
+    font-family:'Noto Sans KR',sans-serif;
+    color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100dvh;padding:16px;
+    background:
+      radial-gradient(circle at 15% 12%, rgba(255,255,255,.25) 0%, transparent 30%),
+      radial-gradient(circle at 85% 85%, rgba(186,104,200,.35) 0%, transparent 40%),
+      linear-gradient(135deg, #f48fb1 0%, #f06292 55%, #ec5f8f 100%);
+    position:relative;overflow-x:hidden;
+  }
+  .deco{position:fixed;pointer-events:none;z-index:0;font-size:28px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));}
+  .deco.sm{font-size:20px;}
+  .eng{font-family:'Patrick Hand',cursive;}
+  .app{
+    width:100%;max-width:460px;background:var(--card);
+    border-radius:20px;box-shadow:var(--shadow);
+    overflow:hidden;position:relative;min-height:620px;
+    display:flex;flex-direction:column;z-index:1;
+    border:3px solid var(--pink-deep);
+  }
+  .logo{display:flex;align-items:center;}
+  .logo svg{display:block;}
+  .screen{flex:1;display:none;flex-direction:column;padding:26px 22px 24px;}
+  .screen.on{display:flex;}
+
+  /* START */
+  #start{align-items:center;justify-content:center;text-align:center;gap:6px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(240,98,146,.10) 0%, rgba(240,98,146,0) 55%),
+      var(--cream);
+  }
+  #start .badge{
+    margin:6px 0 12px;width:190px;height:190px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--pink-deep);
+    box-shadow:0 0 0 7px var(--cream), 0 0 0 9px rgba(240,98,146,.8), 0 14px 26px rgba(173,20,87,.18);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    position:relative;
+  }
+  .badge .star{color:var(--pink);font-size:15px;letter-spacing:5px;}
+  #start h1{margin:10px 0 2px;font-size:1.5em;font-weight:900;color:var(--pink-deep);}
+  #start .unit{font-family:'Patrick Hand',cursive;font-size:1.32em;color:var(--purple);}
+  #start .meta{margin-top:5px;font-size:.92em;color:var(--sub);}
+  .btn{
+    border:none;border-radius:16px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;
+    font-weight:700;transition:transform .08s, box-shadow .2s, background .2s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{
+    background:var(--pink-deep);color:#fff;font-size:1.08em;padding:16px 20px;width:100%;
+    box-shadow:0 8px 18px rgba(173,20,87,.35);
+  }
+  .btn-primary:active{background:var(--pink-deep-d);}
+  #start .startwrap{width:100%;margin-top:20px;}
+  .kbdhint{margin-top:10px;font-size:.8em;color:var(--sub);}
+  .kbdhint b{color:var(--purple);}
+
+  /* QUIZ */
+  #quiz{padding-top:18px;background:var(--card);}
+  .qtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .count{font-size:.92em;color:var(--sub);font-weight:700;}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:24px;}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),#f8a8c5);border-radius:99px;transition:width .3s;}
+  .prompt{
+    flex:0 0 auto;min-height:120px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;gap:8px;margin-bottom:22px;
+  }
+  .qtag{font-size:.82em;font-weight:700;color:var(--purple);background:rgba(173,20,87,.08);padding:5px 12px;border-radius:99px;}
+  .qword-en{font-family:'Patrick Hand',cursive;font-size:2.6em;line-height:1.1;color:var(--pink-deep);}
+  .qword-ko{font-family:'Noto Sans KR',sans-serif;font-size:1.65em;font-weight:700;line-height:1.3;color:var(--pink-deep);}
+  .choices{display:flex;flex-direction:column;gap:11px;margin-top:auto;}
+  .choice{
+    width:100%;text-align:center;background:#fff;border:2px solid var(--line);
+    border-radius:16px;padding:15px 14px;cursor:pointer;color:var(--ink);
+    transition:border-color .15s, background .15s, transform .08s;
+  }
+  .choice:active{transform:scale(.98);}
+  .choice.ko{font-family:'Noto Sans KR',sans-serif;font-size:0.96em;font-weight:500;}
+  .choice.en{font-family:'Patrick Hand',cursive;font-size:1.44em;}
+  .choice.correct{border-color:var(--green);background:var(--green-bg);color:var(--green);font-weight:700;}
+  .choice.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red);}
+  .choice.lock{pointer-events:none;}
+  .choice .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:7px;margin-right:9px;
+    background:rgba(173,20,87,.07);color:var(--sub);
+    font-family:'Noto Sans KR',sans-serif;font-size:.72rem;font-weight:700;vertical-align:middle;
+  }
+  .choice.correct .num{background:rgba(79,125,78,.15);color:var(--green);}
+  .choice.wrong .num{background:rgba(229,72,77,.15);color:var(--red);}
+
+  /* 주관식 */
+  .typebox{display:flex;flex-direction:column;gap:11px;margin-top:auto;}
+  .typebox input{
+    width:100%;text-align:center;background:#fff;border:2px solid var(--line);
+    border-radius:16px;padding:14px;color:var(--ink);outline:none;
+    font-family:'Patrick Hand',cursive;font-size:1.44em;
+    transition:border-color .15s, background .15s;
+  }
+  .typebox input:focus{border-color:var(--pink);}
+  .typebox input.correct{border-color:var(--green);background:var(--green-bg);color:var(--green);font-weight:700;}
+  .typebox input.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red);}
+  .typeanswer{
+    text-align:center;font-size:1em;color:var(--green);font-weight:700;display:none;
+  }
+  .typeanswer .eng{font-size:1.35em;}
+  .typehint{text-align:center;font-size:.8em;color:var(--sub);}
+
+  /* RESULT */
+  #result{padding-top:20px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(240,98,146,.10) 0%, rgba(240,98,146,0) 50%),
+      var(--cream);
+  }
+  #result .logo{justify-content:center;margin-bottom:8px;}
+  .scorecard{text-align:center;margin:6px 0 18px;}
+  .scorecard .emoji{font-size:46px;}
+  .scorecard .score{font-size:2.4em;font-weight:900;margin-top:4px;color:var(--pink-deep);}
+  .scorecard .score small{font-size:.42em;color:var(--sub);font-weight:700;}
+  .scorecard .pct{font-size:1em;color:var(--purple);font-weight:700;margin-top:2px;}
+  .reviewhead{font-size:.95em;font-weight:700;margin:6px 2px 10px;display:flex;justify-content:space-between;align-items:center;color:var(--pink-deep);}
+  .reviewhead .ok{color:var(--green);font-size:.92em;}
+  .review{display:flex;flex-direction:column;gap:9px;max-height:240px;overflow-y:auto;padding:2px;}
+  .ritem{border:1.5px solid var(--red-bg);background:#fff;border-radius:14px;padding:11px 13px;border-left:5px solid var(--red);}
+  .ritem .q{font-size:.8em;color:var(--sub);font-weight:600;margin-bottom:3px;}
+  .ritem .ans{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:.95em;}
+  .ritem .yours{color:var(--red);} .ritem .yours s{opacity:.8;}
+  .ritem .right{color:var(--green);font-weight:700;}
+  .ritem b.eng{font-family:'Patrick Hand',cursive;font-size:1.2em;font-weight:400;color:var(--pink-deep);}
+  .allright{text-align:center;color:var(--green);font-weight:700;padding:18px;background:var(--green-bg);border-radius:14px;}
+  .actions{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+  .btn-kakao{background:#FEE500;color:#3a1d1d;font-size:1.04em;padding:15px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .btn-ghost{background:#f7e4ee;color:var(--pink-deep);font-size:1em;padding:14px;width:100%;}
+  .toast{
+    position:absolute;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--pink-deep);color:#fff;padding:11px 18px;border-radius:99px;font-size:.9em;font-weight:600;
+    opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<!-- 핑크 K-pop 스티커 배경 장식 -->
+<span class="deco" style="top:3%;left:4%">💜</span>
+<span class="deco sm" style="top:2%;left:28%">🎤</span>
+<span class="deco sm" style="top:3%;right:26%">⭐</span>
+<span class="deco" style="top:2%;right:5%">🧁</span>
+<span class="deco sm" style="top:30%;left:2%">🍭</span>
+<span class="deco" style="top:55%;left:3%">💖</span>
+<span class="deco sm" style="top:32%;right:2%">🎀</span>
+<span class="deco" style="top:58%;right:3%">✨</span>
+<span class="deco sm" style="bottom:3%;left:6%">🩷</span>
+<span class="deco" style="bottom:2%;left:32%">🎧</span>
+<span class="deco sm" style="bottom:3%;right:28%">💿</span>
+<span class="deco" style="bottom:2%;right:6%">💕</span>
+
+<div class="app">
+
+  <!-- START -->
+  <section id="start" class="screen on">
+    <div class="badge">
+      <span class="star">★ ★ ★</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="150" role="img" aria-label="영핏 EngFit 로고">
+        <g>
+          <polygon points="60,18 100,40 60,62 20,40" fill="#1f2a52"/>
+          <polygon points="20,40 60,62 60,108 20,86" fill="#27336b"/>
+          <polygon points="60,62 100,40 100,86 60,108" fill="#1f2a52"/>
+          <polygon points="78,51 88,57 88,97 78,91" fill="#f0a830"/>
+          <polygon points="74,29 84,35 78,38 68,32" fill="#f0a830"/>
+        </g>
+        <text x="120" y="78" font-family="'Noto Sans KR',sans-serif" font-size="58" font-weight="800" fill="#1f2a52" letter-spacing="2">영핏</text>
+        <text x="122" y="104" font-family="'Noto Sans KR',sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#6b7280">영어를 <tspan fill="#1f2a52" font-weight="800">핏</tspan><tspan fill="#6b7280">하다</tspan></text>
+      </svg>
+      <span class="star">★ ★ ★</span>
+    </div>
+    <h1>단어 테스트</h1>
+    <div class="unit eng">4. Are You Money Smart?</div>
+    <div class="meta">동아(윤정미) 중2 영어 · 전체 40문항 랜덤</div>
+    <div class="meta">영어↔한글 혼합 + 주관식(영어 쓰기) 출제</div>
+    <div class="kbdhint">💻 키보드 <b>1~4</b>로 보기 선택 · 주관식은 <b>Enter</b>로 제출</div>
+    <div class="startwrap">
+      <button class="btn btn-primary" onclick="startQuiz()">시작하기</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="screen">
+    <div class="qtop">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="92" role="img" aria-label="영핏 로고">
+          <g>
+            <polygon points="60,8 100,30 60,52 20,30" fill="#1f2a52"/>
+            <polygon points="20,30 60,52 60,98 20,76" fill="#27336b"/>
+            <polygon points="60,52 100,30 100,76 60,98" fill="#1f2a52"/>
+            <polygon points="78,41 88,47 88,87 78,81" fill="#f0a830"/>
+            <polygon points="74,19 84,25 78,28 68,22" fill="#f0a830"/>
+          </g>
+          <text x="118" y="74" font-family="'Noto Sans KR',sans-serif" font-size="56" font-weight="800" fill="#1f2a52" letter-spacing="2">영핏</text>
+        </svg>
+      </div>
+      <div class="count"><span id="cur">1</span> / <span id="total">40</span></div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="prompt">
+      <span class="qtag" id="qtag">뜻 고르기</span>
+      <div id="promptword"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="typebox" id="typebox" style="display:none">
+      <input type="text" id="typeinput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어로 입력하세요">
+      <div class="typeanswer" id="typeanswer"></div>
+      <button class="btn btn-primary" id="typebtn" onclick="submitTyping()">제출 (Enter ⏎)</button>
+      <div class="typehint">대소문자는 구분하지 않아요</div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="screen">
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="120" role="img" aria-label="영핏 EngFit 로고">
+        <g>
+          <polygon points="60,18 100,40 60,62 20,40" fill="#1f2a52"/>
+          <polygon points="20,40 60,62 60,108 20,86" fill="#27336b"/>
+          <polygon points="60,62 100,40 100,86 60,108" fill="#1f2a52"/>
+          <polygon points="78,51 88,57 88,97 78,91" fill="#f0a830"/>
+          <polygon points="74,29 84,35 78,38 68,32" fill="#f0a830"/>
+        </g>
+        <text x="120" y="78" font-family="'Noto Sans KR',sans-serif" font-size="58" font-weight="800" fill="#1f2a52" letter-spacing="2">영핏</text>
+        <text x="122" y="104" font-family="'Noto Sans KR',sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#6b7280">영어를 <tspan fill="#1f2a52" font-weight="800">핏</tspan><tspan fill="#6b7280">하다</tspan></text>
+      </svg>
+    </div>
+    <div class="scorecard">
+      <div class="emoji" id="remoji">🎉</div>
+      <div class="score"><span id="rscore">0</span><small> / <span id="rtotal">40</span></small></div>
+      <div class="pct" id="rpct">0%</div>
+    </div>
+    <div class="reviewhead"><span id="rvtitle">오답 확인</span><span class="ok" id="rvok"></span></div>
+    <div class="review" id="review"></div>
+    <div class="actions">
+      <button class="btn btn-kakao" onclick="copyResult()">📋 결과 복사하기 (카카오톡 전송용)</button>
+      <button class="btn btn-ghost" onclick="restart()">다시 풀기 🔄</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">복사되었습니다!</div>
+</div>
+
+<script>
+/* ===== 단어 데이터: 4. Are You Money Smart? · 동아(윤정미) 중2 (40) ===== */
+const WORDS = [
+  {en:"gift", ko:"선물"},
+  {en:"souvenir", ko:"기념품"},
+  {en:"show", ko:"보여주다"},
+  {en:"take", ko:"(물건을) 사다, 가지다"},
+  {en:"smart", ko:"똑똑한, 현명한"},
+  {en:"traditional", ko:"전통의, 전통적인"},
+  {en:"various", ko:"다양한"},
+  {en:"marketing", ko:"마케팅"},
+  {en:"strategy", ko:"전략"},
+  {en:"influence", ko:"영향을 주다"},
+  {en:"decision", ko:"결정"},
+  {en:"sale", ko:"세일, 할인 판매"},
+  {en:"sneakers", ko:"운동화"},
+  {en:"price", ko:"가격"},
+  {en:"miss", ko:"놓치다"},
+  {en:"hunger", ko:"배고픔"},
+  {en:"product", ko:"제품, 상품"},
+  {en:"limited", ko:"한정된, 제한된"},
+  {en:"similar", ko:"유사한, 비슷한"},
+  {en:"social media", ko:"소셜 미디어"},
+  {en:"viral", ko:"입소문의, 바이러스성의"},
+  {en:"information", ko:"정보"},
+  {en:"spread", ko:"퍼지다, 확산되다"},
+  {en:"quickly", ko:"빠르게"},
+  {en:"widely", ko:"널리"},
+  {en:"naturally", ko:"자연스럽게"},
+  {en:"internet", ko:"인터넷"},
+  {en:"virus", ko:"바이러스"},
+  {en:"popular", ko:"인기 있는"},
+  {en:"lipstick", ko:"립스틱"},
+  {en:"cheap", ko:"(값이) 싼"},
+  {en:"budget", ko:"예산"},
+  {en:"salesperson", ko:"판매원"},
+  {en:"anchor", ko:"닻, 기준점, 닻을 내리다"},
+  {en:"donate", ko:"기부하다"},
+  {en:"save", ko:"저축하다"},
+  {en:"look for", ko:"~을 찾다"},
+  {en:"hold on", ko:"기다리다, 멈추다"},
+  {en:"fall for", ko:"~에 속다"},
+  {en:"rely on", ko:"~에 기대다, 의존하다"}
+];
+
+let queue=[], idx=0, score=0, wrongs=[], locked=false;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+
+function buildQuestion(word){
+  // 주관식: 한글 뜻 → 영어 입력 (특수문자 ~ / . / ? 포함 표현은 객관식만)
+  const canType = !/[.?…~]/.test(word.en);
+  if(canType && Math.random()<0.35){
+    return {word, type:'typing'};
+  }
+  // 객관식 방향 랜덤: en2ko = 영어 제시→한글 보기 / ko2en = 한글 제시→영어 보기
+  const dir = Math.random()<0.5 ? 'en2ko' : 'ko2en';
+  const key = dir==='en2ko' ? 'ko' : 'en';
+  // 같은 뜻(동의어) 단어는 보기에서 제외해 복수 정답 방지
+  const distractPool = shuffle(WORDS.filter(w=>w.en!==word.en && w.ko!==word.ko));
+  const opts=[word];
+  for(const w of distractPool){
+    if(opts.length>=4) break;
+    if(opts.some(o=>o[key]===w[key])) continue; // 중복 보기 방지
+    opts.push(w);
+  }
+  return {word, type:'mc', dir, key, options:shuffle(opts)};
+}
+
+function startQuiz(){
+  queue = shuffle(WORDS).map(buildQuestion);
+  idx=0; score=0; wrongs=[];
+  document.getElementById('total').textContent=queue.length;
+  show('quiz');
+  render();
+}
+
+function render(){
+  locked=false;
+  const q=queue[idx];
+  document.getElementById('cur').textContent=idx+1;
+  document.getElementById('prog').style.width=((idx)/queue.length*100)+'%';
+
+  const pw=document.getElementById('promptword');
+  const tag=document.getElementById('qtag');
+  const box=document.getElementById('choices');
+  const tbox=document.getElementById('typebox');
+
+  if(q.type==='typing'){
+    tag.textContent='영어로 쓰기 ⏎';
+    pw.className='qword-ko';
+    pw.textContent=q.word.ko;
+    box.style.display='none';
+    tbox.style.display='flex';
+    const inp=document.getElementById('typeinput');
+    inp.value=''; inp.className=''; inp.disabled=false;
+    document.getElementById('typeanswer').style.display='none';
+    inp.focus();
+    return;
+  }
+
+  tbox.style.display='none';
+  box.style.display='flex';
+  if(q.dir==='en2ko'){
+    tag.textContent='뜻 고르기';
+    pw.className='qword-en eng';
+    pw.textContent=q.word.en;
+  }else{
+    tag.textContent='단어 고르기';
+    pw.className='qword-ko';
+    pw.textContent=q.word.ko;
+  }
+
+  box.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const b=document.createElement('button');
+    const isEn = q.key==='en';
+    b.className='choice '+(isEn?'en eng':'ko');
+    b.dataset.val=opt[q.key];
+    const num=document.createElement('span');
+    num.className='num'; num.textContent=i+1;
+    b.appendChild(num);
+    b.appendChild(document.createTextNode(opt[q.key]));
+    b.onclick=()=>choose(b,opt,q);
+    box.appendChild(b);
+  });
+}
+
+function choose(btn,opt,q){
+  if(locked) return;
+  locked=true;
+  const correct = opt.en===q.word.en;
+  const buttons=[...document.getElementById('choices').children];
+  buttons.forEach(b=>b.classList.add('lock'));
+
+  if(correct){
+    btn.classList.add('correct');
+    score++;
+    setTimeout(next,250); // 정답 → 0.25초 후 넘어가기
+  }else{
+    btn.classList.add('wrong');
+    buttons.forEach(b=>{ if(b.dataset.val===q.word[q.key]) b.classList.add('correct'); });
+    wrongs.push({
+      dir:q.dir,
+      en:q.word.en, ko:q.word.ko,
+      chosen: opt[q.key], correct:q.word[q.key], key:q.key
+    });
+    setTimeout(next,900); // 오답 → 잠시 보여주고 넘어가기
+  }
+}
+
+/* ===== 주관식 채점 (대소문자 구분 없음, 동의어 모두 정답 인정) ===== */
+function norm(s){
+  return s.toLowerCase()
+    .replace(/[’‘`]/g,"'")
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function submitTyping(){
+  if(locked) return;
+  const q=queue[idx];
+  if(!q || q.type!=='typing') return;
+  const inp=document.getElementById('typeinput');
+  const val=inp.value;
+  if(norm(val)==='') { inp.focus(); return; } // 빈 입력은 제출 안 됨
+  locked=true;
+  inp.disabled=true;
+  const accepted = WORDS.filter(w=>w.ko===q.word.ko).map(w=>norm(w.en));
+  const correct = accepted.indexOf(norm(val))>=0;
+  if(correct){
+    inp.classList.add('correct');
+    score++;
+    setTimeout(next,250); // 정답 → 0.25초 후 넘어가기
+  }else{
+    inp.classList.add('wrong');
+    const ans=document.getElementById('typeanswer');
+    ans.innerHTML='정답: <b class="eng">'+q.word.en+'</b>';
+    ans.style.display='block';
+    wrongs.push({
+      dir:'typing',
+      en:q.word.en, ko:q.word.ko,
+      chosen: val.trim(), correct:q.word.en, key:'en'
+    });
+    setTimeout(next,1500); // 오답 → 정답 보여주고 넘어가기
+  }
+}
+
+/* ===== 키보드 조작: 1~4 보기 선택 / Enter 주관식 제출 ===== */
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('quiz').classList.contains('on')) return;
+  const q=queue[idx];
+  if(!q || locked) return;
+  if(q.type==='mc'){
+    const n={'1':0,'2':1,'3':2,'4':3}[e.key];
+    if(n!==undefined){
+      const b=document.getElementById('choices').children[n];
+      if(b){ e.preventDefault(); b.click(); }
+    }
+  }else if(q.type==='typing' && e.key==='Enter'){
+    e.preventDefault();
+    submitTyping();
+  }
+});
+
+function next(){
+  idx++;
+  if(idx>=queue.length){ finish(); }
+  else render();
+}
+
+function finish(){
+  document.getElementById('prog').style.width='100%';
+  const total=queue.length;
+  const pct=Math.round(score/total*100);
+  document.getElementById('rscore').textContent=score;
+  document.getElementById('rtotal').textContent=total;
+  document.getElementById('rpct').textContent=pct+'%';
+  document.getElementById('remoji').textContent = pct===100?'🏆': pct>=80?'🎉': pct>=60?'👍':'💪';
+
+  const review=document.getElementById('review');
+  const ok=document.getElementById('rvok');
+  const title=document.getElementById('rvtitle');
+  review.innerHTML='';
+  if(wrongs.length===0){
+    title.textContent='오답 확인';
+    ok.textContent='';
+    review.innerHTML='<div class="allright">완벽해요! 틀린 단어가 없어요 ✨</div>';
+  }else{
+    title.textContent='오답 확인 ('+wrongs.length+')';
+    ok.textContent='맞은 단어 '+score+'개';
+    wrongs.forEach(w=>{
+      const enB='<b class="eng">'+w.en+'</b>';
+      const div=document.createElement('div');
+      div.className='ritem';
+      div.innerHTML =
+        '<div class="q">'+enB+' &nbsp;—&nbsp; '+w.ko+'</div>'+
+        '<div class="ans"><span class="yours">내 답: <s>'+w.chosen+'</s></span>'+
+        '<span class="right">정답: '+w.correct+'</span></div>';
+      review.appendChild(div);
+    });
+  }
+  show('result');
+}
+
+function copyResult(){
+  const total=queue.length, pct=Math.round(score/total*100);
+  let t='[EngFit 단어 테스트]\n4. Are You Money Smart? (동아 윤정미·중2)\n\n';
+  t+='점수: '+score+'/'+total+' ('+pct+'%)\n';
+  t+='날짜: '+new Date().toLocaleDateString('ko-KR')+'\n';
+  if(wrongs.length===0){
+    t+='\n🏆 모두 정답! 완벽합니다.';
+  }else{
+    t+='\n■ 틀린 단어 ('+wrongs.length+')\n';
+    wrongs.forEach((w,i)=>{ t+=(i+1)+'. '+w.en+' - '+w.ko+'\n'; });
+  }
+  const done=()=>showToast('복사되었습니다!');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done));
+  }else{ fallbackCopy(t,done); }
+}
+function fallbackCopy(text,cb){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta); cb&&cb();
+}
+let toastT;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600);
+}
+function restart(){ show('start'); }
+</script>
+<!-- 핑크 K-pop 스티커 배경 · keyboard 1-4 + typing(Enter, case-insensitive) · 동의어 복수정답 처리 -->
+</body>
+</html>
